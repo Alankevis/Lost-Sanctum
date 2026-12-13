@@ -86,28 +86,60 @@
     .main { flex: 1; padding: 24px; overflow-y: auto; }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
       gap: 16px;
     }
     .card {
       background: #1b1b2b;
       border: 1px solid #2d2d44;
-      border-radius: 10px;
+      border-radius: 12px;
       overflow: hidden;
       cursor: pointer;
       transition: transform 0.12s ease, border-color 0.12s ease;
+      display: flex;
+      flex-direction: column;
     }
     .card:hover { transform: translateY(-2px); border-color: #38bdf8; }
-    .card img {
+    .card-map {
       width: 100%;
-      height: 190px;
+      height: 185px;
       object-fit: contain;
       background: #0f0f18;
       display: block;
     }
-    .card-body { padding: 12px; }
-    .card-title { font-weight: 700; font-size: 1rem; color: #fff; }
-    .card-sub { font-size: 0.8rem; color: #94a3b8; margin-top: 3px; }
+    .card-body {
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .card-title { font-weight: 700; font-size: 1.05rem; color: #fff; }
+    .card-sub { font-size: 0.84rem; color: #94a3b8; margin-top: 2px; }
+    .card-notes { font-size: 0.82rem; color: #60a5fa; line-height: 1.35; }
+
+    /* Round Orange-Ringed Zoom Thumbnail */
+    .zoom-ring {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      border: 2.5px solid #f59e0b;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: #0f0f18;
+      box-shadow: 0 0 10px rgba(245, 158, 11, 0.2);
+    }
+    .zoom-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
 
     /* Zoom Modal */
     .modal {
@@ -155,31 +187,32 @@
   <script>
     // ==========================================
     // EDIT YOUR LAYOUTS HERE
-    // Make sure 'img' matches the filename you upload to GitHub
+    // zoom: optional round close-up .png filename (leave "" if none)
+    // notes: optional distinguishing details shown under the direction
     // ==========================================
     const LAYOUTS = [
-      { id: "Layout 32", dir: "E",  img: "32.png" },
-      { id: "Layout 33", dir: "E",  img: "33.png" },
-      { id: "Layout 75", dir: "E",  img: "75.png" },
-      { id: "Layout 76", dir: "E",  img: "76.png" },
-      { id: "Layout 35", dir: "NE", img: "35.png" },
-      { id: "Layout 38", dir: "NE", img: "38.png" },
-      { id: "Layout 39", dir: "N",  img: "39.png" },
-      { id: "Layout 77", dir: "N",  img: "77.png" },
-      { id: "Layout 79", dir: "N",  img: "79.png" },
-      { id: "Layout 80", dir: "N",  img: "80.png" },
-      { id: "Layout 31", dir: "NW", img: "31.png" },
-      { id: "Layout 62", dir: "NW", img: "62.png" },
-      { id: "Layout 74", dir: "NW", img: "74.png" },
-      { id: "Layout 36", dir: "W",  img: "36.png" },
-      { id: "Layout 40", dir: "W",  img: "40.png" },
-      { id: "Layout 73", dir: "W",  img: "73.png" },
-      { id: "Layout 61", dir: "SW", img: "61.png" },
-      { id: "Layout 34", dir: "S",  img: "34.png" },
-      { id: "Layout 71", dir: "S",  img: "71.png" },
-      { id: "Layout 72", dir: "S",  img: "72.png" },
-      { id: "Layout 78", dir: "S",  img: "78.png" },
-      { id: "Layout 37", dir: "SE", img: "37.png" }
+      { id: "Layout 32", dir: "E",  img: "32.png", zoom: "", notes: "" },
+      { id: "Layout 33", dir: "E",  img: "33.png", zoom: "", notes: "" },
+      { id: "Layout 75", dir: "E",  img: "75.png", zoom: "", notes: "" },
+      { id: "Layout 76", dir: "E",  img: "76.png", zoom: "", notes: "" },
+      { id: "Layout 35", dir: "NE", img: "35.png", zoom: "", notes: "" },
+      { id: "Layout 38", dir: "NE", img: "38.png", zoom: "", notes: "" },
+      { id: "Layout 39", dir: "N",  img: "39.png", zoom: "", notes: "" },
+      { id: "Layout 77", dir: "N",  img: "77.png", zoom: "", notes: "wide map · doors farthest apart · blue door a little to the left" },
+      { id: "Layout 79", dir: "N",  img: "79.png", zoom: "", notes: "tall map · doors closest together · blue door well aligned" },
+      { id: "Layout 80", dir: "N",  img: "80.png", zoom: "", notes: "wide map · doors mid-distance · blue door a little to the left" },
+      { id: "Layout 31", dir: "NW", img: "31.png", zoom: "", notes: "" },
+      { id: "Layout 62", dir: "NW", img: "62.png", zoom: "", notes: "" },
+      { id: "Layout 74", dir: "NW", img: "74.png", zoom: "", notes: "" },
+      { id: "Layout 36", dir: "W",  img: "36.png", zoom: "", notes: "" },
+      { id: "Layout 40", dir: "W",  img: "40.png", zoom: "", notes: "" },
+      { id: "Layout 73", dir: "W",  img: "73.png", zoom: "", notes: "" },
+      { id: "Layout 61", dir: "SW", img: "61.png", zoom: "", notes: "" },
+      { id: "Layout 34", dir: "S",  img: "34.png", zoom: "", notes: "" },
+      { id: "Layout 71", dir: "S",  img: "71.png", zoom: "", notes: "" },
+      { id: "Layout 72", dir: "S",  img: "72.png", zoom: "", notes: "" },
+      { id: "Layout 78", dir: "S",  img: "78.png", zoom: "", notes: "" },
+      { id: "Layout 37", dir: "SE", img: "37.png", zoom: "", notes: "" }
     ];
 
     const DIR_NAMES = {
@@ -227,15 +260,30 @@
     function renderGrid() {
       const grid = document.getElementById("grid");
       const filtered = activeDir === "ALL" ? LAYOUTS : LAYOUTS.filter(l => l.dir === activeDir);
-      grid.innerHTML = filtered.map(item => `
-        <div class="card" onclick="openModal('${item.img}', '${item.id} (${DIR_NAMES[item.dir]})')">
-          <img src="${item.img}" alt="${item.id}" loading="lazy" />
-          <div class="card-body">
-            <div class="card-title">${item.id}</div>
-            <div class="card-sub">Blue door to the ${DIR_NAMES[item.dir].toLowerCase()}</div>
+      grid.innerHTML = filtered.map(item => {
+        const zoomHtml = item.zoom
+          ? `<div class="zoom-ring"><img src="${item.zoom}" alt="${item.id} start room" loading="lazy" /></div>`
+          : "";
+        const notesHtml = item.notes
+          ? `<div class="card-notes">${item.notes}</div>`
+          : "";
+
+        return `
+          <div class="card" onclick="openModal('${item.img}', '${item.id} (${DIR_NAMES[item.dir]})')">
+            <img class="card-map" src="${item.img}" alt="${item.id}" loading="lazy" />
+            <div class="card-body">
+              <div class="card-top">
+                <div>
+                  <div class="card-title">${item.id}</div>
+                  <div class="card-sub">Blue door to the ${DIR_NAMES[item.dir].toLowerCase()}</div>
+                </div>
+                ${zoomHtml}
+              </div>
+              ${notesHtml}
+            </div>
           </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
     }
 
     function setFilter(dir) {
@@ -250,7 +298,6 @@
       document.getElementById("modal").classList.add("open");
     }
 
-    // Numpad keyboard shortcuts
     window.addEventListener("keydown", (e) => {
       if (e.key === "Escape") document.getElementById("modal").classList.remove("open");
       if (e.key === "0") setFilter("ALL");
