@@ -187,32 +187,32 @@
   <script>
     // ==========================================
     // EDIT YOUR LAYOUTS HERE
-    // zoom: optional round close-up .png filename (leave "" if none)
+    // zoom: round close-up .png filename (e.g. "32-zoom.png")
     // notes: optional distinguishing details shown under the direction
     // ==========================================
     const LAYOUTS = [
-      { id: "Layout 32", dir: "E",  img: "32.png", zoom: "", notes: "" },
-      { id: "Layout 33", dir: "E",  img: "33.png", zoom: "", notes: "" },
-      { id: "Layout 75", dir: "E",  img: "75.png", zoom: "", notes: "" },
-      { id: "Layout 76", dir: "E",  img: "76.png", zoom: "", notes: "" },
-      { id: "Layout 35", dir: "NE", img: "35.png", zoom: "", notes: "" },
-      { id: "Layout 38", dir: "NE", img: "38.png", zoom: "", notes: "" },
-      { id: "Layout 39", dir: "N",  img: "39.png", zoom: "", notes: "" },
-      { id: "Layout 77", dir: "N",  img: "77.png", zoom: "", notes: "wide map · doors farthest apart · blue door a little to the left" },
-      { id: "Layout 79", dir: "N",  img: "79.png", zoom: "", notes: "tall map · doors closest together · blue door well aligned" },
-      { id: "Layout 80", dir: "N",  img: "80.png", zoom: "", notes: "wide map · doors mid-distance · blue door a little to the left" },
-      { id: "Layout 31", dir: "NW", img: "31.png", zoom: "", notes: "" },
-      { id: "Layout 62", dir: "NW", img: "62.png", zoom: "", notes: "" },
-      { id: "Layout 74", dir: "NW", img: "74.png", zoom: "", notes: "" },
-      { id: "Layout 36", dir: "W",  img: "36.png", zoom: "", notes: "" },
-      { id: "Layout 40", dir: "W",  img: "40.png", zoom: "", notes: "" },
-      { id: "Layout 73", dir: "W",  img: "73.png", zoom: "", notes: "" },
-      { id: "Layout 61", dir: "SW", img: "61.png", zoom: "", notes: "" },
-      { id: "Layout 34", dir: "S",  img: "34.png", zoom: "", notes: "" },
-      { id: "Layout 71", dir: "S",  img: "71.png", zoom: "", notes: "" },
-      { id: "Layout 72", dir: "S",  img: "72.png", zoom: "", notes: "" },
-      { id: "Layout 78", dir: "S",  img: "78.png", zoom: "", notes: "" },
-      { id: "Layout 37", dir: "SE", img: "37.png", zoom: "", notes: "" }
+      { id: "Layout 32", dir: "E",  img: "32.png", zoom: "32-zoom.png", notes: "" },
+      { id: "Layout 33", dir: "E",  img: "33.png", zoom: "33-zoom.png", notes: "" },
+      { id: "Layout 75", dir: "E",  img: "75.png", zoom: "75-zoom.png", notes: "" },
+      { id: "Layout 76", dir: "E",  img: "76.png", zoom: "76-zoom.png", notes: "" },
+      { id: "Layout 35", dir: "NE", img: "35.png", zoom: "35-zoom.png", notes: "" },
+      { id: "Layout 38", dir: "NE", img: "38.png", zoom: "38-zoom.png", notes: "" },
+      { id: "Layout 39", dir: "N",  img: "39.png", zoom: "39-zoom.png", notes: "" },
+      { id: "Layout 77", dir: "N",  img: "77.png", zoom: "77-zoom.png", notes: "wide map · doors farthest apart · blue door a little to the left" },
+      { id: "Layout 79", dir: "N",  img: "79.png", zoom: "79-zoom.png", notes: "tall map · doors closest together · blue door well aligned" },
+      { id: "Layout 80", dir: "N",  img: "80.png", zoom: "80-zoom.png", notes: "wide map · doors mid-distance · blue door a little to the left" },
+      { id: "Layout 31", dir: "NW", img: "31.png", zoom: "31-zoom.png", notes: "" },
+      { id: "Layout 62", dir: "NW", img: "62.png", zoom: "62-zoom.png", notes: "" },
+      { id: "Layout 74", dir: "NW", img: "74.png", zoom: "74-zoom.png", notes: "" },
+      { id: "Layout 36", dir: "W",  img: "36.png", zoom: "36-zoom.png", notes: "" },
+      { id: "Layout 40", dir: "W",  img: "40.png", zoom: "40-zoom.png", notes: "" },
+      { id: "Layout 73", dir: "W",  img: "73.png", zoom: "73-zoom.png", notes: "" },
+      { id: "Layout 61", dir: "SW", img: "61.png", zoom: "61-zoom.png", notes: "" },
+      { id: "Layout 34", dir: "S",  img: "34.png", zoom: "34-zoom.png", notes: "" },
+      { id: "Layout 71", dir: "S",  img: "71.png", zoom: "71-zoom.png", notes: "" },
+      { id: "Layout 72", dir: "S",  img: "72.png", zoom: "72-zoom.png", notes: "" },
+      { id: "Layout 78", dir: "S",  img: "78.png", zoom: "78-zoom.png", notes: "" },
+      { id: "Layout 37", dir: "SE", img: "37.png", zoom: "37-zoom.png", notes: "" }
     ];
 
     const DIR_NAMES = {
@@ -262,7 +262,7 @@
       const filtered = activeDir === "ALL" ? LAYOUTS : LAYOUTS.filter(l => l.dir === activeDir);
       grid.innerHTML = filtered.map(item => {
         const zoomHtml = item.zoom
-          ? `<div class="zoom-ring"><img src="${item.zoom}" alt="${item.id} start room" loading="lazy" /></div>`
+          ? `<div class="zoom-ring"><img src="${item.zoom}" alt="${item.id} start room" loading="lazy" onerror="this.parentElement.style.display='none'" /></div>`
           : "";
         const notesHtml = item.notes
           ? `<div class="card-notes">${item.notes}</div>`
