@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lost Sanctum Map Filter</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #13131f; color: #e2e8f0; display: flex; min-height: 100vh; }
+
+    /* Left Sidebar */
+    .sidebar {
+      width: 310px;
+      background: #1b1b2b;
+      padding: 20px;
+      border-right: 1px solid #2d2d44;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+    .header-row { display: flex; align-items: center; gap: 10px; }
+    .badge {
+      background: #eab308; color: #13131f; font-weight: 800;
+      width: 28px; height: 28px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+    h1 { font-size: 1.15rem; color: #fff; }
+    .desc { font-size: 0.9rem; color: #94a3b8; line-height: 1.4; }
+    .desc strong { color: #fff; }
+
+    /* 3x3 Direction Grid */
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .key-btn {
+      background: #232336;
+      border: 2px solid #32324d;
+      border-radius: 10px;
+      padding: 12px 6px;
+      color: #cbd5e1;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      position: relative;
+      transition: 0.12s ease;
+      min-height: 76px;
+    }
+    .key-btn:hover { border-color: #60a5fa; background: #292940; }
+    .key-btn.active { border-color: #38bdf8; background: #1e2d42; box-shadow: 0 0 12px rgba(56, 189, 248, 0.25); }
+    .key-num { position: absolute; top: 5px; right: 7px; font-size: 0.7rem; color: #64748b; }
+    .key-dir { font-size: 1.1rem; }
+    .key-label { font-size: 0.78rem; font-weight: 600; color: #fff; }
+
+    /* Center Orange Door */
+    .center-door {
+      background: #2a211b;
+      border: 2px solid #92400e;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      text-align: center;
+      color: #fbbf24;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .reset-btn {
+      background: none; border: none; color: #38bdf8;
+      text-decoration: underline; cursor: pointer;
+      font-size: 0.9rem; font-weight: 600; text-align: left;
+      margin-top: 6px;
+    }
+    .hint { font-size: 0.8rem; color: #64748b; line-height: 1.4; }
+
+    /* Main Grid */
+    .main { flex: 1; padding: 24px; overflow-y: auto; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: #1b1b2b;
+      border: 1px solid #2d2d44;
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+    .card:hover { transform: translateY(-2px); border-color: #38bdf8; }
+    .card img {
+      width: 100%;
+      height: 190px;
+      object-fit: contain;
+      background: #0f0f18;
+      display: block;
+    }
+    .card-body { padding: 12px; }
+    .card-title { font-weight: 700; font-size: 1rem; color: #fff; }
+    .card-sub { font-size: 0.8rem; color: #94a3b8; margin-top: 3px; }
+
+    /* Zoom Modal */
+    .modal {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0, 0, 0, 0.88);
+      align-items: center; justify-content: center;
+      z-index: 100; padding: 20px;
+    }
+    .modal.open { display: flex; }
+    .modal-content {
+      background: #1b1b2b; border: 1px solid #38bdf8;
+      border-radius: 12px; max-width: 90vw; max-height: 90vh;
+      padding: 16px; text-align: center;
+    }
+    .modal-content img { max-width: 100%; max-height: 78vh; border-radius: 6px; }
+    .modal-title { margin-top: 10px; font-size: 1.1rem; font-weight: 700; }
+  </style>
+</head>
+<body>
+
+  <aside class="sidebar">
+    <div class="header-row">
+      <div class="badge">1</div>
+      <h1>Which layout?</h1>
+    </div>
+    <p class="desc">Where is the <strong>blue door</strong> compared with the <strong>orange door</strong>?</p>
+
+    <div class="keypad" id="keypad"></div>
+
+    <p class="hint">Tip: Use your keyboard numeric keypad (8 = North, 6 = East, 0 = Show all). Click any map to zoom in.</p>
+    <button class="reset-btn" onclick="setFilter('ALL')">Show every layout</button>
+  </aside>
+
+  <main class="main">
+    <div class="grid" id="grid"></div>
+  </main>
+
+  <div class="modal" id="modal" onclick="this.classList.remove('open')">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <img id="modalImg" src="" alt="Zoomed Map" />
+      <div class="modal-title" id="modalTitle"></div>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // EDIT YOUR LAYOUTS HERE
+    // Make sure 'img' matches the filename you upload to GitHub
+    // ==========================================
+    const LAYOUTS = [
+      { id: "Layout 32", dir: "E",  img: "32.jpg" },
+      { id: "Layout 33", dir: "E",  img: "33.jpg" },
+      { id: "Layout 75", dir: "E",  img: "75.jpg" },
+      { id: "Layout 76", dir: "E",  img: "76.jpg" },
+      { id: "Layout 35", dir: "NE", img: "35.jpg" },
+      { id: "Layout 38", dir: "NE", img: "38.jpg" },
+      { id: "Layout 39", dir: "N",  img: "39.jpg" },
+      { id: "Layout 77", dir: "N",  img: "77.jpg" },
+      { id: "Layout 79", dir: "N",  img: "79.jpg" },
+      { id: "Layout 80", dir: "N",  img: "80.jpg" },
+      { id: "Layout 31", dir: "NW", img: "31.jpg" },
+      { id: "Layout 62", dir: "NW", img: "62.jpg" },
+      { id: "Layout 74", dir: "NW", img: "74.jpg" },
+      { id: "Layout 36", dir: "W",  img: "36.jpg" },
+      { id: "Layout 40", dir: "W",  img: "40.jpg" },
+      { id: "Layout 73", dir: "W",  img: "73.jpg" },
+      { id: "Layout 61", dir: "SW", img: "61.jpg" },
+      { id: "Layout 34", dir: "S",  img: "34.jpg" },
+      { id: "Layout 71", dir: "S",  img: "71.jpg" },
+      { id: "Layout 72", dir: "S",  img: "72.jpg" },
+      { id: "Layout 78", dir: "S",  img: "78.jpg" },
+      { id: "Layout 37", dir: "SE", img: "37.jpg" }
+    ];
+
+    const DIR_NAMES = {
+      NW: "North-West", N: "North", NE: "North-East",
+      W: "West", E: "East",
+      SW: "South-West", S: "South", SE: "South-East"
+    };
+
+    const KEYPAD_SLOTS = [
+      { dir: "NW", key: "7", arrow: "↖" },
+      { dir: "N",  key: "8", arrow: "↑" },
+      { dir: "NE", key: "9", arrow: "↗" },
+      { dir: "W",  key: "4", arrow: "←" },
+      { dir: "CENTER" },
+      { dir: "E",  key: "6", arrow: "→" },
+      { dir: "SW", key: "1", arrow: "↙" },
+      { dir: "S",  key: "2", arrow: "↓" },
+      { dir: "SE", key: "3", arrow: "↘" }
+    ];
+
+    let activeDir = "ALL";
+
+    function renderKeypad() {
+      const kp = document.getElementById("keypad");
+      kp.innerHTML = "";
+      KEYPAD_SLOTS.forEach(slot => {
+        if (slot.dir === "CENTER") {
+          kp.innerHTML += `<div class="center-door">🚪<br>orange door</div>`;
+          return;
+        }
+        const matches = LAYOUTS.filter(l => l.dir === slot.dir);
+        const label = matches.length === 1 ? matches[0].id : `${matches.length} layouts`;
+        const isActive = activeDir === slot.dir ? "active" : "";
+
+        kp.innerHTML += `
+          <button class="key-btn ${isActive}" onclick="setFilter('${slot.dir}')">
+            <span class="key-num">${slot.key}</span>
+            <span class="key-dir">${slot.arrow}</span>
+            <span class="key-label">${label}</span>
+          </button>
+        `;
+      });
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById("grid");
+      const filtered = activeDir === "ALL" ? LAYOUTS : LAYOUTS.filter(l => l.dir === activeDir);
+      grid.innerHTML = filtered.map(item => `
+        <div class="card" onclick="openModal('${item.img}', '${item.id} (${DIR_NAMES[item.dir]})')">
+          <img src="${item.img}" alt="${item.id}" loading="lazy" />
+          <div class="card-body">
+            <div class="card-title">${item.id}</div>
+            <div class="card-sub">Blue door to the ${DIR_NAMES[item.dir].toLowerCase()}</div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function setFilter(dir) {
+      activeDir = (activeDir === dir && dir !== "ALL") ? "ALL" : dir;
+      renderKeypad();
+      renderGrid();
+    }
+
+    function openModal(src, title) {
+      document.getElementById("modalImg").src = src;
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modal").classList.add("open");
+    }
+
+    // Numpad keyboard shortcuts
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") document.getElementById("modal").classList.remove("open");
+      if (e.key === "0") setFilter("ALL");
+      const slot = KEYPAD_SLOTS.find(s => s.key === e.key);
+      if (slot) setFilter(slot.dir);
+    });
+
+    renderKeypad();
+    renderGrid();
+  </script>
+</body>
+</html>
