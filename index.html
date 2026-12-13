@@ -165,7 +165,7 @@
       <div class="badge">1</div>
       <h1>Which layout?</h1>
     </div>
-    <p class="desc">Where is the <strong>blue door</strong> compared with the <strong>orange door</strong>?</p>
+    <p class="desc">Where is the <strong>blue door</strong> compared with the <strong>Orange Door</strong>?</p>
 
     <div class="keypad" id="keypad"></div>
 
@@ -198,9 +198,9 @@
       { id: "Layout 35", dir: "NE", img: "35.png", zoom: "35-zoom.png", notes: "" },
       { id: "Layout 38", dir: "NE", img: "38.png", zoom: "38-zoom.png", notes: "" },
       { id: "Layout 39", dir: "N",  img: "39.png", zoom: "39-zoom.png", notes: "" },
-      { id: "Layout 77", dir: "N",  img: "77.png", zoom: "77-zoom.png", notes: "wide map · doors farthest apart · blue door a little to the left" },
-      { id: "Layout 79", dir: "N",  img: "79.png", zoom: "79-zoom.png", notes: "tall map · doors closest together · blue door well aligned" },
-      { id: "Layout 80", dir: "N",  img: "80.png", zoom: "80-zoom.png", notes: "wide map · doors mid-distance · blue door a little to the left" },
+      { id: "Layout 77", dir: "N",  img: "77.png", zoom: "77-zoom.png", notes: "" },
+      { id: "Layout 79", dir: "N",  img: "79.png", zoom: "79-zoom.png", notes: "" },
+      { id: "Layout 80", dir: "N",  img: "80.png", zoom: "80-zoom.png", notes: "" },
       { id: "Layout 31", dir: "NW", img: "31.png", zoom: "31-zoom.png", notes: "" },
       { id: "Layout 62", dir: "NW", img: "62.png", zoom: "62-zoom.png", notes: "" },
       { id: "Layout 74", dir: "NW", img: "74.png", zoom: "74-zoom.png", notes: "" },
@@ -240,7 +240,7 @@
       kp.innerHTML = "";
       KEYPAD_SLOTS.forEach(slot => {
         if (slot.dir === "CENTER") {
-          kp.innerHTML += `<div class="center-door">🚪<br>orange door</div>`;
+          kp.innerHTML += `<div class="center-door">🚪<br>Orange Door</div>`;
           return;
         }
         const matches = LAYOUTS.filter(l => l.dir === slot.dir);
