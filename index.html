@@ -19,6 +19,26 @@
       gap: 12px;
       flex-shrink: 0;
     }
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .nav-btn {
+      background: #232336;
+      border: 1px solid #32324d;
+      border-radius: 8px;
+      padding: 8px 6px;
+      color: #cbd5e1;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .nav-btn.active {
+      background: #1e2d42;
+      border-color: #38bdf8;
+      color: #fff;
+    }
     .header-row { display: flex; align-items: center; gap: 8px; }
     .badge {
       background: #eab308; color: #13131f; font-weight: 800;
@@ -59,7 +79,6 @@
     .key-dir { font-size: 1rem; line-height: 1; }
     .key-label { font-size: 0.72rem; font-weight: 600; color: #fff; }
 
-    /* Center Orange Door */
     .center-door {
       background: #2a211b;
       border: 2px solid #92400e;
@@ -85,8 +104,10 @@
     }
     .hint { font-size: 0.76rem; color: #64748b; line-height: 1.35; }
 
-    /* Main Grid */
+    /* Main Panels */
     .main { flex: 1; padding: 20px; overflow-y: auto; }
+    .hidden { display: none !important; }
+
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
@@ -110,39 +131,113 @@
       background: #0f0f18;
       display: block;
     }
-    .card-body {
-      padding: 12px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
+    .card-body { padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
     .card-title { font-weight: 700; font-size: 1.05rem; color: #fff; }
     .card-sub { font-size: 0.84rem; color: #94a3b8; margin-top: 2px; }
     .card-notes { font-size: 0.82rem; color: #60a5fa; line-height: 1.35; }
 
-    /* Round Orange-Ringed Zoom Thumbnail */
     .zoom-ring {
-      width: 58px;
-      height: 58px;
-      border-radius: 50%;
-      border: 2.5px solid #f59e0b;
-      overflow: hidden;
-      flex-shrink: 0;
-      background: #0f0f18;
-      box-shadow: 0 0 10px rgba(245, 158, 11, 0.2);
+      width: 58px; height: 58px; border-radius: 50%;
+      border: 2.5px solid #f59e0b; overflow: hidden; flex-shrink: 0;
+      background: #0f0f18; box-shadow: 0 0 10px rgba(245, 158, 11, 0.2);
     }
-    .zoom-ring img {
+    .zoom-ring img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    /* Collective Items Checklist Table */
+    .checklist-wrap {
+      max-width: 920px;
+      background: linear-gradient(135deg, #2d4fa3 0%, #7d4ca8 55%, #c95b9a 100%);
+      border-radius: 14px;
+      padding: 18px;
+      border: 2px solid #4c4f7a;
+    }
+    .checklist-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .checklist-title {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .checklist-actions { display: flex; gap: 8px; align-items: center; }
+    .checklist-counter {
+      background: rgba(19, 19, 31, 0.72);
+      color: #fde047;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .clear-btn {
+      background: #13131f;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .checklist-table {
       width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
+      border-collapse: collapse;
+      background: rgba(20, 20, 35, 0.65);
+      border-radius: 10px;
+      overflow: hidden;
     }
+    .checklist-table th {
+      background: rgba(15, 23, 42, 0.85);
+      color: #f8fafc;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      padding: 11px 12px;
+      text-align: left;
+      border-bottom: 2px solid rgba(255, 255, 255, 0.25);
+    }
+    .checklist-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .checklist-table tr:nth-child(even) td {
+      background: rgba(186, 104, 200, 0.16);
+    }
+    .checklist-table tr.checked td {
+      text-decoration: line-through;
+      opacity: 0.5;
+      color: #cbd5e1;
+    }
+    .check-cell { width: 44px; text-align: center; }
+    .item-check {
+      width: 18px;
+      height: 18px;
+      accent-color: #eab308;
+      cursor: pointer;
+    }
+    .weight-bars {
+      display: inline-flex;
+      gap: 3px;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+    .weight-bars span {
+      display: inline-block;
+      width: 10px;
+      height: 12px;
+      border-radius: 2px;
+      background: rgba(255, 255, 255, 0.25);
+    }
+    .weight-bars span.filled { background: #38bdf8; }
 
     /* Zoom Modal */
     .modal {
@@ -164,20 +259,54 @@
 <body>
 
   <aside class="sidebar">
-    <div class="header-row">
-      <div class="badge">1</div>
-      <h1>Which layout?</h1>
+    <div class="nav-tabs">
+      <button class="nav-btn active" id="tabMap" onclick="setMode('map')">Map Filter</button>
+      <button class="nav-btn" id="tabItems" onclick="setMode('items')">Checklist</button>
     </div>
-    <p class="desc">Where is the <strong>blue door</strong> compared with the <strong>Orange Door</strong>?</p>
 
-    <div class="keypad" id="keypad"></div>
+    <div id="mapSidebar">
+      <div class="header-row">
+        <div class="badge">1</div>
+        <h1>Which layout?</h1>
+      </div>
+      <p class="desc">Where is the <strong>blue door</strong> compared with the <strong>Orange Door</strong>?</p>
 
-    <p class="hint">Tip: Use your keyboard numeric keypad (8 = North, 6 = East, 0 = Show all). Click any map to zoom in.</p>
-    <button class="reset-btn" onclick="setFilter('ALL')">Show every layout</button>
+      <div class="keypad" id="keypad"></div>
+
+      <p class="hint">Tip: Use your keyboard numeric keypad (8 = North, 6 = East, 0 = Show all). Click any map to zoom in.</p>
+      <button class="reset-btn" onclick="setFilter('ALL')">Show every layout</button>
+    </div>
+
+    <div id="itemsSidebar" class="hidden">
+      <h1>Collective Items</h1>
+      <p class="desc">Check off items as you grab them in Egg Heist. Your progress saves automatically in this browser.</p>
+    </div>
   </aside>
 
   <main class="main">
     <div class="grid" id="grid"></div>
+
+    <section class="checklist-wrap hidden" id="checklistPanel">
+      <div class="checklist-header">
+        <div class="checklist-title">New Egg Heist Prismatic Collective Items</div>
+        <div class="checklist-actions">
+          <div class="checklist-counter" id="checkCounter">0 / 0 checked</div>
+          <button class="clear-btn" onclick="clearChecks()">Reset checks</button>
+        </div>
+      </div>
+
+      <table class="checklist-table">
+        <thead>
+          <tr>
+            <th class="check-cell">Done</th>
+            <th>Name (CE = Collector's Edition)</th>
+            <th>Price</th>
+            <th>Weight</th>
+          </tr>
+        </thead>
+        <tbody id="checklistBody"></tbody>
+      </table>
+    </section>
   </main>
 
   <div class="modal" id="modal" onclick="this.classList.remove('open')">
@@ -188,11 +317,6 @@
   </div>
 
   <script>
-    // ==========================================
-    // EDIT YOUR LAYOUTS HERE
-    // zoom: round close-up .png filename (e.g. "32-zoom.png")
-    // notes: optional distinguishing details shown under the direction
-    // ==========================================
     const LAYOUTS = [
       { id: "Layout 32", dir: "E",  img: "32.png", zoom: "32-zoom.png", notes: "" },
       { id: "Layout 33", dir: "E",  img: "33.png", zoom: "33-zoom.png", notes: "" },
@@ -218,6 +342,27 @@
       { id: "Layout 37", dir: "SE", img: "37.png", zoom: "37-zoom.png", notes: "" }
     ];
 
+    const COLLECTIVE_ITEMS = [
+      { name: "Ocean Resonance", price: "$5,000,000", weight: 3 },
+      { name: "CE Ocean Resonance: Tide", price: "$10,000,000", weight: 3 },
+      { name: "CE Ocean Resonance: Haze", price: "$7,777,777", weight: 3 },
+      { name: "CE Ocean Resonance: Shine", price: "$7,777,777", weight: 3 },
+      { name: "Floral Plumage", price: "$221,957", weight: 1 },
+      { name: "CE Floral Plumage", price: "$405,311", weight: 1 },
+      { name: "Tempest Whiskers", price: "$268,280", weight: 2 },
+      { name: "CE Tempest Whiskers", price: "$500,000", weight: 2 },
+      { name: "Frostshadow Silk", price: "$869,583", weight: 4 },
+      { name: "CE Frostshadow Silk", price: "$1,800,000", weight: 4 },
+      { name: "Wings of Fantasea", price: "$779,799", weight: 6 },
+      { name: "CE Wings of Fantasea", price: "$1,500,000", weight: 6 },
+      { name: "Bubbles of Reverie", price: "$319,968", weight: 7 },
+      { name: "CE Bubbles of Reverie", price: "$653,200", weight: 7 },
+      { name: "CE Bubbles of Reverie: Joy", price: "$800,000", weight: 7 },
+      { name: "Sword of Valor", price: "$313,536", weight: 8 },
+      { name: "CE Sword of Valor", price: "$679,641", weight: 8 }
+    ];
+
+    const STORAGE_KEY = "aniimo_egg_heist_checked_v1";
     const DIR_NAMES = {
       NW: "North-West", N: "North", NE: "North-East",
       W: "West", E: "East",
@@ -237,6 +382,19 @@
     ];
 
     let activeDir = "ALL";
+    let activeMode = "map";
+    let checkedNames = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+
+    function setMode(mode) {
+      activeMode = mode;
+      const isMap = mode === "map";
+      document.getElementById("tabMap").classList.toggle("active", isMap);
+      document.getElementById("tabItems").classList.toggle("active", !isMap);
+      document.getElementById("mapSidebar").classList.toggle("hidden", !isMap);
+      document.getElementById("itemsSidebar").classList.toggle("hidden", isMap);
+      document.getElementById("grid").classList.toggle("hidden", !isMap);
+      document.getElementById("checklistPanel").classList.toggle("hidden", isMap);
+    }
 
     function renderKeypad() {
       const kp = document.getElementById("keypad");
@@ -289,6 +447,54 @@
       }).join("");
     }
 
+    function renderChecklist() {
+      const body = document.getElementById("checklistBody");
+      const maxWeight = 8;
+
+      body.innerHTML = COLLECTIVE_ITEMS.map(item => {
+        const isChecked = checkedNames.includes(item.name);
+        const bars = Array.from({ length: 4 }, (_, i) => {
+          const filled = i < Math.ceil(item.weight / 2) ? "filled" : "";
+          return `<span class="${filled}"></span>`;
+        }).join("");
+
+        return `
+          <tr class="${isChecked ? "checked" : ""}" onclick="toggleCheck('${item.name.replace(/'/g, "\\'")}', event)">
+            <td class="check-cell">
+              <input class="item-check" type="checkbox" ${isChecked ? "checked" : ""} />
+            </td>
+            <td>${item.name}</td>
+            <td>${item.price}</td>
+            <td>${item.weight}kg <span class="weight-bars">${bars}</span></td>
+          </tr>
+        `;
+      }).join("");
+
+      document.getElementById("checkCounter").textContent =
+        `${checkedNames.length} / ${COLLECTIVE_ITEMS.length} checked`;
+    }
+
+    function toggleCheck(name, event) {
+      if (event.target.tagName !== "INPUT") {
+        const row = event.currentTarget;
+        const box = row.querySelector("input");
+        box.checked = !box.checked;
+      }
+      if (checkedNames.includes(name)) {
+        checkedNames = checkedNames.filter(n => n !== name);
+      } else {
+        checkedNames.push(name);
+      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(checkedNames));
+      renderChecklist();
+    }
+
+    function clearChecks() {
+      checkedNames = [];
+      localStorage.removeItem(STORAGE_KEY);
+      renderChecklist();
+    }
+
     function setFilter(dir) {
       activeDir = (activeDir === dir && dir !== "ALL") ? "ALL" : dir;
       renderKeypad();
@@ -302,6 +508,7 @@
     }
 
     window.addEventListener("keydown", (e) => {
+      if (activeMode !== "map") return;
       if (e.key === "Escape") document.getElementById("modal").classList.remove("open");
       if (e.key === "0") setFilter("ALL");
       const slot = KEYPAD_SLOTS.find(s => s.key === e.key);
@@ -310,6 +517,7 @@
 
     renderKeypad();
     renderGrid();
+    renderChecklist();
   </script>
 </body>
 </html>
