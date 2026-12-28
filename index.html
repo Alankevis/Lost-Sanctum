@@ -146,7 +146,7 @@
 
     /* Collective Items Checklist Table */
     .checklist-wrap {
-      max-width: 920px;
+      max-width: 960px;
       background: linear-gradient(135deg, #2d4fa3 0%, #7d4ca8 55%, #c95b9a 100%);
       border-radius: 14px;
       padding: 18px;
@@ -208,6 +208,7 @@
       color: #fff;
       font-weight: 600;
       font-size: 0.92rem;
+      vertical-align: middle;
     }
     .checklist-table tr:nth-child(even) td {
       background: rgba(186, 104, 200, 0.16);
@@ -223,6 +224,20 @@
       height: 18px;
       accent-color: #eab308;
       cursor: pointer;
+    }
+    .item-name-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .item-thumb {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+      border-radius: 6px;
+      background: rgba(15, 23, 42, 0.55);
+      padding: 2px;
+      flex-shrink: 0;
     }
     .weight-bars {
       display: inline-flex;
@@ -342,24 +357,25 @@
       { id: "Layout 37", dir: "SE", img: "37.png", zoom: "37-zoom.png", notes: "" }
     ];
 
+    // Optional img: upload matching .png files to your repo root (leave "" if unused)
     const COLLECTIVE_ITEMS = [
-      { name: "Ocean Resonance", price: "$5,000,000", weight: 3 },
-      { name: "CE Ocean Resonance: Tide", price: "$10,000,000", weight: 3 },
-      { name: "CE Ocean Resonance: Haze", price: "$7,777,777", weight: 3 },
-      { name: "CE Ocean Resonance: Shine", price: "$7,777,777", weight: 3 },
-      { name: "Floral Plumage", price: "$221,957", weight: 1 },
-      { name: "CE Floral Plumage", price: "$405,311", weight: 1 },
-      { name: "Tempest Whiskers", price: "$268,280", weight: 2 },
-      { name: "CE Tempest Whiskers", price: "$500,000", weight: 2 },
-      { name: "Frostshadow Silk", price: "$869,583", weight: 4 },
-      { name: "CE Frostshadow Silk", price: "$1,800,000", weight: 4 },
-      { name: "Wings of Fantasea", price: "$779,799", weight: 6 },
-      { name: "CE Wings of Fantasea", price: "$1,500,000", weight: 6 },
-      { name: "Bubbles of Reverie", price: "$319,968", weight: 7 },
-      { name: "CE Bubbles of Reverie", price: "$653,200", weight: 7 },
-      { name: "CE Bubbles of Reverie: Joy", price: "$800,000", weight: 7 },
-      { name: "Sword of Valor", price: "$313,536", weight: 8 },
-      { name: "CE Sword of Valor", price: "$679,641", weight: 8 }
+      { name: "Ocean Resonance", price: "$5,000,000", weight: 3, bars: 1, img: "item-ocean-resonance.png" },
+      { name: "CE Ocean Resonance: Tide", price: "$10,000,000", weight: 3, bars: 1, img: "item-ce-ocean-resonance-tide.png" },
+      { name: "CE Ocean Resonance: Haze", price: "$7,777,777", weight: 3, bars: 1, img: "item-ce-ocean-resonance-haze.png" },
+      { name: "CE Ocean Resonance: Shine", price: "$7,777,777", weight: 3, bars: 1, img: "item-ce-ocean-resonance-shine.png" },
+      { name: "Floral Plumage", price: "$221,957", weight: 1, bars: 1, img: "item-floral-plumage.png" },
+      { name: "CE Floral Plumage", price: "$405,311", weight: 1, bars: 1, img: "item-ce-floral-plumage.png" },
+      { name: "Tempest Whiskers", price: "$268,280", weight: 2, bars: 1, img: "item-tempest-whiskers.png" },
+      { name: "CE Tempest Whiskers", price: "$500,000", weight: 2, bars: 1, img: "item-ce-tempest-whiskers.png" },
+      { name: "Frostshadow Silk", price: "$869,583", weight: 4, bars: 2, img: "item-frostshadow-silk.png" },
+      { name: "CE Frostshadow Silk", price: "$1,800,000", weight: 4, bars: 2, img: "item-ce-frostshadow-silk.png" },
+      { name: "Wings of Fantasea", price: "$779,799", weight: 6, bars: 3, img: "item-wings-of-fantasea.png" },
+      { name: "CE Wings of Fantasea", price: "$1,500,000", weight: 6, bars: 3, img: "item-ce-wings-of-fantasea.png" },
+      { name: "Bubbles of Reverie", price: "$319,968", weight: 7, bars: 3, img: "item-bubbles-of-reverie.png" },
+      { name: "CE Bubbles of Reverie", price: "$653,200", weight: 7, bars: 3, img: "item-ce-bubbles-of-reverie.png" },
+      { name: "CE Bubbles of Reverie: Joy", price: "$800,000", weight: 7, bars: 3, img: "item-ce-bubbles-of-reverie-joy.png" },
+      { name: "Sword of Valor", price: "$313,536", weight: 8, bars: 4, img: "item-sword-of-valor.png" },
+      { name: "CE Sword of Valor", price: "$679,641", weight: 8, bars: 4, img: "item-ce-sword-of-valor.png" }
     ];
 
     const STORAGE_KEY = "aniimo_egg_heist_checked_v1";
@@ -449,21 +465,29 @@
 
     function renderChecklist() {
       const body = document.getElementById("checklistBody");
-      const maxWeight = 8;
 
       body.innerHTML = COLLECTIVE_ITEMS.map(item => {
         const isChecked = checkedNames.includes(item.name);
         const bars = Array.from({ length: 4 }, (_, i) => {
-          const filled = i < Math.ceil(item.weight / 2) ? "filled" : "";
+          const filled = i < item.bars ? "filled" : "";
           return `<span class="${filled}"></span>`;
         }).join("");
+
+        const thumbHtml = item.img
+          ? `<img class="item-thumb" src="${item.img}" alt="${item.name}" loading="lazy" onerror="this.style.display='none'" />`
+          : "";
 
         return `
           <tr class="${isChecked ? "checked" : ""}" onclick="toggleCheck('${item.name.replace(/'/g, "\\'")}', event)">
             <td class="check-cell">
               <input class="item-check" type="checkbox" ${isChecked ? "checked" : ""} />
             </td>
-            <td>${item.name}</td>
+            <td>
+              <div class="item-name-wrap">
+                ${thumbHtml}
+                <span>${item.name}</span>
+              </div>
+            </td>
             <td>${item.price}</td>
             <td>${item.weight}kg <span class="weight-bars">${bars}</span></td>
           </tr>
